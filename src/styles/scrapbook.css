@@ -1,0 +1,1073 @@
+/* =====================================================================
+   SCRAPBOOK VISUAL SYSTEM — Textures, Paper Layers, Polaroids, Letter
+   ===================================================================== */
+
+/* ---- Shared Utility Controls (Nav Dots, Music, Sound) ---- */
+.floating-controls {
+  position: fixed;
+  top: max(14px, var(--safe-top));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(250, 244, 230, 0.86);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(168, 140, 109, 0.42);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(80, 51, 38, 0.12);
+}
+
+.page-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(80, 51, 38, 0.65);
+  transition: background-color 220ms ease, color 220ms ease, transform 180ms ease;
+}
+
+.page-nav-btn:hover {
+  color: var(--dark-coffee);
+  background: rgba(233, 216, 184, 0.5);
+}
+
+.page-nav-btn.active {
+  background: var(--dark-coffee);
+  color: var(--antique-ivory);
+}
+
+.page-nav-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+}
+
+.controls-divider {
+  width: 1px;
+  height: 16px;
+  background: rgba(168, 140, 109, 0.45);
+  margin: 0 2px;
+}
+
+.mini-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--dark-coffee);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.mini-icon-btn:hover {
+  background: rgba(233, 216, 184, 0.6);
+}
+
+.mini-icon-btn.is-on {
+  color: var(--burgundy);
+  background: rgba(118, 45, 55, 0.1);
+}
+
+/* =====================================================================
+   PAGE ONE — SCRAPBOOK COVER
+   ===================================================================== */
+.cover-page {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(68px, 8vh, 84px) clamp(20px, 5vw, 76px) clamp(40px, 5vh, 58px);
+  overflow: hidden;
+  background-color: var(--page1-parchment);
+  background-image:
+    radial-gradient(ellipse at 22% 28%, rgba(255, 249, 232, 0.42) 0%, transparent 55%),
+    radial-gradient(ellipse at 78% 72%, rgba(204, 173, 118, 0.22) 0%, transparent 60%),
+    url('/assets/textures/parchment-bg.png');
+  background-size: auto, auto, 360px 360px;
+  background-repeat: no-repeat, no-repeat, repeat;
+}
+
+/* Subtle paper grain & aged vignette overlay */
+.cover-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(120, 84, 48, 0.14) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(90, 62, 34, 0.015) 0px,
+      rgba(90, 62, 34, 0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  z-index: 1;
+}
+
+/* Top-left botanical berries branch */
+.cover-berries {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: clamp(92px, 9.6vw, 136px);
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(2px 4px 6px rgba(80, 51, 38, 0.14));
+  transform-origin: top left;
+}
+
+/* Bottom-left torn kraft polka-dot paper scrap */
+.polka-scrap-wrapper {
+  position: absolute;
+  bottom: -18px;
+  left: -18px;
+  width: clamp(220px, 22vw, 290px);
+  height: clamp(118px, 19vh, 165px);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.polka-scrap {
+  width: 100%;
+  height: 100%;
+  background-color: #c8a46b;
+  background-image:
+    radial-gradient(rgba(143, 102, 52, 0.36) 4.2px, transparent 4.8px),
+    radial-gradient(rgba(143, 102, 52, 0.28) 4px, transparent 4.6px),
+    linear-gradient(135deg, rgba(168, 127, 70, 0.55) 0%, rgba(212, 178, 118, 0.38) 55%, rgba(188, 150, 92, 0.5) 100%);
+  background-size: 38px 38px, 38px 38px, 100% 100%;
+  background-position: 0 0, 19px 19px, 0 0;
+  clip-path: polygon(
+    0% 12%, 7% 9%, 15% 11%, 24% 8%, 36% 10%, 48% 7%, 60% 10%, 72% 8%, 83% 11%, 88% 7%,
+    92% 16%, 90% 28%, 94% 40%, 91% 52%, 95% 63%, 91% 75%, 94% 87%, 96% 100%, 0% 100%
+  );
+  box-shadow: inset -6px 6px 14px rgba(105, 72, 34, 0.22);
+  opacity: 0.9;
+}
+
+.polka-scrap-shadow {
+  position: absolute;
+  inset: 4px -4px 0 0;
+  filter: drop-shadow(3px -2px 6px rgba(90, 58, 28, 0.2));
+}
+
+/* Main two-column layout */
+.cover-layout {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: 1220px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1.12fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 68px);
+}
+
+/* Left Column: Hero Copy */
+.cover-copy {
+  padding-left: clamp(24px, 4.5vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cover-eyebrow {
+  font-family: var(--font-body);
+  font-size: clamp(0.76rem, 1.1vw, 0.98rem);
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  margin-bottom: clamp(12px, 1.8vw, 20px);
+}
+
+.cover-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.85rem, 6.2vw, 5.2rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+  color: #4b3124;
+  margin-bottom: clamp(18px, 2.6vw, 28px);
+  text-wrap: balance;
+}
+
+.cover-title span {
+  display: block;
+}
+
+.cover-intro {
+  font-family: var(--font-body);
+  font-size: clamp(0.98rem, 1.55vw, 1.26rem);
+  font-weight: 400;
+  line-height: 1.52;
+  color: #503628;
+  max-width: 440px;
+  margin-bottom: clamp(32px, 5vh, 64px);
+}
+
+.cover-intro-note {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.95em;
+  color: #5f4232;
+}
+
+/* CTA Button + Mini Sealed Envelope */
+.cta-row {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 6px;
+}
+
+.cta-envelope-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
+  background: transparent;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-envelope-btn:hover {
+  transform: translateY(-3px);
+}
+
+.cta-envelope-btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.cta-mini-envelope {
+  position: relative;
+  z-index: 3;
+  width: clamp(64px, 6.2vw, 80px);
+  margin-right: -28px;
+  filter: drop-shadow(0 5px 8px rgba(62, 37, 22, 0.28));
+  transform: rotate(-8deg);
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-envelope-btn:hover .cta-mini-envelope {
+  transform: rotate(-14deg) translate(-3px, -2px) scale(1.06);
+}
+
+.cta-pill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 12px clamp(26px, 3vw, 38px) 12px clamp(38px, 4vw, 50px);
+  border-radius: 999px;
+  background-color: var(--cta-brown);
+  background-image: linear-gradient(180deg, #634436 0%, #4e3326 100%);
+  color: #f8eed9;
+  box-shadow:
+    0 8px 20px rgba(72, 46, 30, 0.28),
+    inset 0 1px 0 rgba(255, 240, 214, 0.16);
+  transition: background-color 240ms ease, box-shadow 240ms ease;
+}
+
+.cta-envelope-btn:hover .cta-pill {
+  background-image: linear-gradient(180deg, #6f4241 0%, #583135 100%);
+  box-shadow:
+    0 12px 26px rgba(80, 38, 36, 0.34),
+    inset 0 1px 0 rgba(255, 240, 214, 0.2);
+}
+
+.cta-label {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.3vw, 1.15rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+  white-space: nowrap;
+}
+
+.cta-hint {
+  margin-top: 14px;
+  margin-left: 52px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(245, 234, 210, 0.72);
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.94rem;
+  color: rgba(74, 46, 32, 0.85);
+}
+
+/* =====================================================================
+   RIGHT COLUMN — TORN-PAPER COLLAGE & POLAROIDS
+   ===================================================================== */
+.collage-stage {
+  position: relative;
+  width: 100%;
+  max-width: 630px;
+  aspect-ratio: 620 / 670;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Underlayer: pale cream torn parchment */
+.torn-sheet-under {
+  position: absolute;
+  inset: 1% 3% 0% 2%;
+  background-color: #e9dcc0;
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(255, 248, 232, 0.5), transparent 60%),
+    url('/assets/textures/parchment-bg.png');
+  background-size: auto, 280px 280px;
+  clip-path: polygon(
+    7% 1%, 18% 3%, 31% 1%, 45% 4%, 58% 2%, 72% 4%, 85% 2%, 94% 5%,
+    97% 14%, 95% 26%, 98% 39%, 96% 52%, 99% 65%, 97% 79%, 99% 91%, 94% 97%,
+    84% 99%, 71% 96%, 57% 99%, 43% 97%, 29% 99%, 15% 96%, 4% 98%, 1% 91%,
+    3% 77%, 1% 63%, 3% 49%, 1% 34%, 4% 19%, 2% 7%
+  );
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(0 6px 14px rgba(80, 51, 38, 0.14));
+  z-index: 1;
+}
+
+/* Main golden-tan aged parchment sheet with deckled brownish edge */
+.torn-sheet-golden-wrap {
+  position: absolute;
+  inset: 3.5% 4% 4.5% 3%;
+  z-index: 2;
+  filter: drop-shadow(0 12px 24px rgba(96, 62, 24, 0.22));
+}
+
+.torn-sheet-golden-edge {
+  width: 100%;
+  height: 100%;
+  padding: 3.5px;
+  background: linear-gradient(155deg, #c79448 0%, #a97834 45%, #c99950 100%);
+  clip-path: polygon(
+    4% 9%, 12% 7%, 19% 4%, 26% 7%, 35% 11%, 44% 10%, 53% 6%, 61% 7%, 68% 4%, 77% 6%, 86% 8%, 94% 6%,
+    96% 18%, 95% 31%, 97% 45%, 95% 58%, 98% 72%, 99% 84%, 94% 90%,
+    87% 92%, 77% 90%, 66% 94%, 55% 92%, 44% 95%, 33% 93%, 22% 96%, 11% 94%, 5% 91%,
+    4% 79%, 6% 66%, 3% 53%, 5% 41%, 3% 27%, 5% 16%
+  );
+}
+
+.torn-sheet-golden {
+  width: 100%;
+  height: 100%;
+  background-color: var(--golden-paper);
+  background-image:
+    radial-gradient(ellipse at 25% 25%, rgba(255, 232, 174, 0.4), transparent 55%),
+    radial-gradient(ellipse at 72% 78%, rgba(206, 152, 74, 0.25), transparent 55%),
+    url('/assets/textures/golden-paper.png');
+  background-size: auto, auto, 260px 260px;
+  clip-path: polygon(
+    4% 9%, 12% 7%, 19% 4%, 26% 7%, 35% 11%, 44% 10%, 53% 6%, 61% 7%, 68% 4%, 77% 6%, 86% 8%, 94% 6%,
+    96% 18%, 95% 31%, 97% 45%, 95% 58%, 98% 72%, 99% 84%, 94% 90%,
+    87% 92%, 77% 90%, 66% 94%, 55% 92%, 44% 95%, 33% 93%, 22% 96%, 11% 94%, 5% 91%,
+    4% 79%, 6% 66%, 3% 53%, 5% 41%, 3% 27%, 5% 16%
+  );
+  box-shadow: inset 0 0 36px rgba(154, 102, 34, 0.24);
+}
+
+/* Decorative diamond accents */
+.collage-diamond {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #4e3426;
+  transform: rotate(45deg);
+  z-index: 6;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+}
+
+.collage-diamond--left {
+  top: 19%;
+  left: 2.2%;
+}
+
+.collage-diamond--right {
+  top: 56%;
+  right: 4.5%;
+}
+
+/* Ribbon Bow */
+.collage-bow {
+  position: absolute;
+  top: 2.5%;
+  left: 2.5%;
+  width: clamp(68px, 8.2vw, 104px);
+  z-index: 8;
+  pointer-events: none;
+  filter: drop-shadow(1px 3px 5px rgba(80, 51, 38, 0.2));
+}
+
+/* Vintage Date Stamp (DECEMBER 28) */
+.date-stamp {
+  position: absolute;
+  top: 2.5%;
+  right: 2.5%;
+  z-index: 9;
+  width: clamp(84px, 8.2vw, 110px);
+  padding: 12px 10px 10px;
+  background: #f9f3e6;
+  background-image: linear-gradient(160deg, #fcf8ef 0%, #f1e6cf 100%);
+  border: 1px solid rgba(168, 140, 109, 0.28);
+  box-shadow: 0 6px 14px rgba(80, 51, 38, 0.18);
+  transform: rotate(5deg);
+  text-align: center;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.date-stamp:hover {
+  transform: rotate(1deg) scale(1.04);
+}
+
+.date-stamp-tape {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-3deg);
+  width: 66%;
+  height: 20px;
+  background: rgba(232, 214, 178, 0.78);
+  box-shadow: 0 1px 3px rgba(80, 51, 38, 0.14);
+  clip-path: polygon(2% 8%, 97% 0%, 100% 88%, 4% 100%, 0% 45%);
+}
+
+.date-stamp-month {
+  display: block;
+  font-family: var(--font-body);
+  font-size: clamp(0.62rem, 0.78vw, 0.76rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--burgundy);
+  margin-bottom: 2px;
+}
+
+.date-stamp-day {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 3.2vw, 2.95rem);
+  font-weight: 700;
+  line-height: 0.92;
+  color: var(--burgundy);
+  letter-spacing: -0.02em;
+}
+
+/* Pressed Flower with Washi Tape (bottom-right of collage) */
+.collage-flower {
+  position: absolute;
+  bottom: -0.5%;
+  right: 1.5%;
+  width: clamp(92px, 11vw, 138px);
+  z-index: 9;
+  pointer-events: none;
+  filter: drop-shadow(0 5px 10px rgba(80, 51, 38, 0.18));
+}
+
+/* =====================================================================
+   POLAROID PHOTO CARDS
+   ===================================================================== */
+.polaroid-gallery {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+}
+
+.polaroid-card {
+  position: absolute;
+  width: 31%;
+  padding: 5.5% 4.5% 13.5%;
+  padding: clamp(8px, 1.2%, 13px) clamp(8px, 1.1%, 12px) clamp(26px, 4.4%, 44px);
+  background-color: var(--polaroid-cream);
+  background-image:
+    radial-gradient(ellipse at 20% 85%, rgba(196, 174, 136, 0.25), transparent 55%),
+    linear-gradient(170deg, #faf5e8 0%, #f1e8d3 100%);
+  box-shadow: var(--shadow-polaroid);
+  border-radius: 2px;
+  text-align: left;
+  cursor: pointer;
+  transform-origin: center center;
+  transition: box-shadow 260ms ease, filter 260ms ease;
+}
+
+.polaroid-card:hover {
+  z-index: 20;
+  box-shadow: var(--shadow-polaroid-hover);
+}
+
+.polaroid-card--1 {
+  top: 11.5%;
+  left: 16%;
+  width: 31%;
+}
+
+.polaroid-card--2 {
+  top: 31.5%;
+  right: 12.5%;
+  width: 28.5%;
+}
+
+.polaroid-card--3 {
+  bottom: 11%;
+  left: 16.5%;
+  width: 31.5%;
+}
+
+.polaroid-photo-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 140 / 168;
+  overflow: hidden;
+  background: #e5d8bf;
+  border: 1px solid rgba(112, 84, 56, 0.14);
+}
+
+.polaroid-photo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.polaroid-card:hover .polaroid-photo-wrap img {
+  transform: scale(1.045);
+}
+
+.polaroid-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 252, 240, 0.16) 0%, transparent 45%, rgba(80, 51, 38, 0.08) 100%);
+}
+
+/* =====================================================================
+   PAGE TWO — THE PERSONAL LETTER
+   ===================================================================== */
+.letter-page {
+  position: relative;
+  width: 100%;
+  min-height: 100svh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(114px, 14vh, 134px) clamp(20px, 4vw, 60px) clamp(44px, 6vh, 64px);
+  background-color: var(--page2-ivory);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(255, 253, 246, 0.8) 0%, rgba(246, 238, 220, 0.5) 100%);
+  overflow: hidden;
+}
+
+/* Left vintage newspaper + lavender vase + wax-sealed letter collage */
+.letter-left-collage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: auto;
+  max-width: min(32vw, 415px);
+  object-fit: cover;
+  object-position: left center;
+  pointer-events: none;
+  z-index: 2;
+  filter: drop-shadow(4px 0 14px rgba(80, 51, 38, 0.1));
+}
+
+/* Top-right baroque scrollwork flourish */
+.letter-flourish {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: clamp(135px, 16vw, 230px);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0.94;
+}
+
+/* Bottom-right quill, ink bottle, pocket watch, lavender & candle */
+.letter-quill-watch {
+  position: absolute;
+  bottom: -6px;
+  right: -6px;
+  width: clamp(240px, 29vw, 415px);
+  pointer-events: none;
+  z-index: 5;
+  filter: drop-shadow(0 8px 18px rgba(60, 40, 26, 0.16));
+}
+
+/* Center layered letter stationery */
+.letter-stage {
+  position: relative;
+  z-index: 4;
+  width: min(100%, 580px);
+  margin: 0 auto;
+  transform: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Underlayer: tilted vintage bordered postcard */
+.letter-postcard-bg {
+  position: absolute;
+  inset: -3% 2% 6% -2%;
+  background: #ede1c6;
+  background-image:
+    radial-gradient(ellipse at 30% 30%, rgba(255, 248, 232, 0.45), transparent 65%),
+    linear-gradient(155deg, #f0e4cb 0%, #e1d0ad 100%);
+  border-radius: 6px;
+  transform: rotate(-25deg) translate(-8%, -2%);
+  box-shadow: 0 10px 26px rgba(80, 51, 38, 0.16);
+  z-index: 1;
+}
+
+.letter-postcard-bg::before {
+  content: '';
+  position: absolute;
+  inset: 14px;
+  border: 1.5px solid rgba(122, 118, 92, 0.42);
+  border-radius: 4px;
+}
+
+.letter-postcard-bg::after {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border: 1px solid rgba(122, 118, 92, 0.3);
+  border-radius: 2px;
+}
+
+/* Main crisp ivory-white deckled-edge letter sheet */
+.letter-sheet {
+  position: relative;
+  z-index: 3;
+  isolation: isolate;
+  width: 100%;
+  background-color: #fffdf9;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(250, 245, 235, 0.3), transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, #fcfaf5 100%);
+  padding: clamp(38px, 5vw, 52px) clamp(26px, 4.8vw, 54px) clamp(36px, 4.8vw, 48px);
+  box-shadow:
+    0 16px 38px rgba(80, 51, 38, 0.14),
+    0 2px 8px rgba(80, 51, 38, 0.08),
+    inset 0 0 0 1px rgba(212, 198, 174, 0.5);
+  border-radius: 2px;
+}
+
+/* Subtle warm deckled backing frame sitting strictly behind the crisp white sheet */
+.letter-sheet::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 2px;
+  box-shadow: 0 0 0 3px #efe5d1;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* Masking tape at top of letter */
+.letter-tape {
+  position: absolute;
+  top: -20px;
+  left: 49%;
+  transform: translateX(-50%) rotate(-5deg);
+  width: clamp(148px, 34%, 210px);
+  height: clamp(30px, 4.5vw, 40px);
+  background: rgba(232, 224, 200, 0.88);
+  background-image: linear-gradient(90deg, rgba(255, 255, 255, 0.25) 0%, rgba(212, 200, 172, 0.22) 50%, rgba(255, 255, 255, 0.25) 100%);
+  box-shadow: 0 2px 6px rgba(80, 51, 38, 0.12);
+  clip-path: polygon(0% 12%, 4% 4%, 96% 0%, 100% 18%, 99% 88%, 94% 96%, 2% 100%, 0% 82%);
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Terracotta red pushpin */
+.letter-pushpin {
+  position: absolute;
+  top: -54px;
+  left: 51%;
+  transform: translateX(-50%);
+  width: clamp(44px, 5vw, 54px);
+  z-index: 7;
+  pointer-events: none;
+  filter: drop-shadow(3px 8px 6px rgba(80, 51, 38, 0.26));
+}
+
+/* Handwritten Letter Typography */
+.letter-body {
+  font-family: var(--font-script);
+  color: var(--ink-dark);
+  font-size: clamp(1.52rem, 2.55vw, 2.15rem);
+  line-height: 1.48;
+  letter-spacing: 0.01em;
+}
+
+.letter-greeting {
+  font-size: 1.18em;
+  margin-bottom: clamp(14px, 2vw, 22px);
+  color: #241913;
+}
+
+.letter-paragraph {
+  text-align: center;
+  margin-bottom: clamp(14px, 1.8vw, 20px);
+}
+
+.letter-paragraph--highlight {
+  margin-top: clamp(10px, 1.6vw, 18px);
+  margin-bottom: clamp(10px, 1.6vw, 18px);
+}
+
+.letter-closing {
+  text-align: center;
+  margin-top: clamp(12px, 1.8vw, 20px);
+}
+
+.letter-love-line {
+  display: block;
+  font-size: 1.52em;
+  line-height: 1.25;
+  color: #2b1d15;
+  margin-bottom: 6px;
+}
+
+.letter-always-line {
+  display: block;
+  font-size: 1.28em;
+  line-height: 1.3;
+  color: #2b1d15;
+}
+
+/* Subtle bottom back-to-cover button below letter */
+.letter-footer-nav {
+  position: relative;
+  z-index: 6;
+  margin-top: 26px;
+  display: flex;
+  justify-content: center;
+}
+
+.back-to-cover-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  background: rgba(245, 234, 210, 0.92);
+  border: 1px solid rgba(168, 140, 109, 0.55);
+  color: var(--dark-coffee);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  box-shadow: 0 5px 14px rgba(80, 51, 38, 0.12);
+  transition: transform 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.back-to-cover-btn:hover {
+  transform: translateY(-2px);
+  background: var(--dark-coffee);
+  color: var(--antique-ivory);
+}
+
+/* =====================================================================
+   ENVELOPE OPENING TRANSITION
+   ===================================================================== */
+.envelope-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(242, 229, 200, 0.92);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 24px;
+}
+
+.envelope-scene {
+  position: relative;
+  width: min(86vw, 380px);
+  aspect-ratio: 380 / 250;
+  perspective: 1100px;
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(170deg, #f3e4c3 0%, #e4cf9f 100%);
+  border: 1px solid rgba(148, 114, 68, 0.45);
+  border-radius: 4px;
+  box-shadow: 0 24px 48px rgba(72, 46, 30, 0.28);
+  overflow: hidden;
+  z-index: 2;
+}
+
+/* Side & bottom inner folds */
+.envelope-folds {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.envelope-fold-left {
+  position: absolute;
+  inset: 0;
+  background: #ead7ae;
+  clip-path: polygon(0 0, 52% 54%, 0 100%);
+  box-shadow: inset -1px 0 6px rgba(120, 86, 48, 0.14);
+}
+
+.envelope-fold-right {
+  position: absolute;
+  inset: 0;
+  background: #e7d2a5;
+  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+}
+
+.envelope-fold-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(0deg, #dfc693 0%, #ebd9b0 100%);
+  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  border-top: 1px solid rgba(148, 114, 68, 0.2);
+}
+
+/* Rising cream letter inside envelope */
+.envelope-letter-card {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 12%;
+  height: 78%;
+  background: #fffdf8;
+  border: 1px solid rgba(196, 178, 146, 0.55);
+  box-shadow: 0 4px 14px rgba(80, 51, 38, 0.16);
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  text-align: center;
+}
+
+.envelope-letter-preview {
+  font-family: var(--font-script);
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  color: var(--ink-dark);
+}
+
+.envelope-letter-sub {
+  margin-top: 4px;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--burgundy);
+}
+
+/* Top opening flap */
+.envelope-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  background: linear-gradient(180deg, #e7d0a1 0%, #f1e2bf 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  z-index: 5;
+  filter: drop-shadow(0 4px 6px rgba(90, 58, 28, 0.16));
+}
+
+/* Wax seal centered on flap tip */
+.envelope-wax-seal {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: 58px;
+  height: 58px;
+  margin-left: -29px;
+  margin-top: -29px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #a6414f 0%, #762d37 62%, #521d24 100%);
+  box-shadow:
+    0 5px 12px rgba(62, 22, 28, 0.38),
+    inset 0 2px 4px rgba(255, 190, 196, 0.32),
+    inset 0 -3px 6px rgba(40, 10, 16, 0.45);
+  z-index: 7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(248, 224, 212, 0.88);
+  font-family: var(--font-script);
+  font-size: 1.35rem;
+  border: 2px solid rgba(132, 50, 62, 0.6);
+}
+
+.envelope-caption {
+  position: absolute;
+  bottom: -44px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--dark-coffee);
+  letter-spacing: 0.03em;
+}
+
+/* =====================================================================
+   PHOTO LIGHTBOX
+   ===================================================================== */
+.lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(20px, var(--safe-top)) max(16px, var(--safe-right)) max(20px, var(--safe-bottom)) max(16px, var(--safe-left));
+  background: rgba(38, 24, 17, 0.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.lightbox-polaroid {
+  position: relative;
+  width: min(88vw, 400px);
+  padding: 16px 16px 56px;
+  background: var(--polaroid-cream);
+  background-image: linear-gradient(165deg, #fbf7ec 0%, #f0e6cf 100%);
+  border-radius: 3px;
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-img-frame {
+  width: 100%;
+  aspect-ratio: 140 / 168;
+  overflow: hidden;
+  background: #e4d6bb;
+  border: 1px solid rgba(100, 74, 48, 0.16);
+}
+
+.lightbox-img-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.lightbox-caption {
+  position: absolute;
+  bottom: 12px;
+  left: 16px;
+  right: 16px;
+  text-align: center;
+  font-family: var(--font-script-alt);
+  font-size: 1.45rem;
+  color: var(--dark-coffee);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--burgundy);
+  color: #fff6e8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.lightbox-close:hover {
+  transform: scale(1.08);
+  background: var(--burgundy-soft);
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(245, 234, 210, 0.92);
+  color: var(--dark-coffee);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.28);
+  transition: transform 200ms ease, background-color 200ms ease;
+}
+
+.lightbox-nav:hover {
+  background: #fffdf7;
+  transform: translateY(-50%) scale(1.07);
+}
+
+.lightbox-nav--prev {
+  left: -58px;
+}
+
+.lightbox-nav--next {
+  right: -58px;
+}
+
+/* =====================================================================
+   TOAST / AUDIO NOTE
+   ===================================================================== */
+.audio-toast {
+  position: fixed;
+  bottom: max(18px, var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 80;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(80, 51, 38, 0.92);
+  color: var(--antique-ivory);
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-style: italic;
+  box-shadow: 0 8px 20px rgba(45, 26, 18, 0.26);
+  pointer-events: none;
+  white-space: nowrap;
+}

@@ -1,0 +1,378 @@
+/* =====================================================================
+   RESPONSIVE DESIGN — Tablet & Mobile-First Intentionally Crafted Layouts
+   Tested for 360px, 390px, 430px, Tablet (768px-1024px), Desktop (1280px+)
+   ===================================================================== */
+
+/* ---- Tablet (<= 1024px) ---- */
+@media (max-width: 1024px) {
+  .cover-layout {
+    grid-template-columns: 1fr;
+    max-width: 640px;
+    gap: 28px;
+    justify-items: center;
+  }
+
+  .cover-copy {
+    padding-left: 0;
+    align-items: center;
+    text-align: center;
+    padding-top: 12px;
+  }
+
+  .cover-intro {
+    max-width: 480px;
+    margin-bottom: 24px;
+  }
+
+  .cta-hint {
+    margin-left: 0;
+  }
+
+  .collage-stage {
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .polka-scrap-wrapper {
+    width: 240px;
+    height: 150px;
+    opacity: 0.72;
+  }
+
+  /* Page 2 on tablet */
+  .letter-page {
+    padding: 112px 28px 220px;
+    align-items: flex-start;
+  }
+
+  .letter-left-collage {
+    width: 185px;
+    height: auto;
+    max-height: 55vh;
+    object-fit: contain;
+    object-position: left top;
+    opacity: 0.52;
+  }
+
+  .letter-stage {
+    transform: none;
+    margin-top: 34px;
+    width: min(100%, 560px);
+  }
+
+  .letter-quill-watch {
+    width: min(58vw, 310px);
+    bottom: -4px;
+    right: -4px;
+  }
+}
+
+/* ---- Mobile (<= 640px) ---- */
+@media (max-width: 640px) {
+  .floating-controls {
+    top: max(10px, var(--safe-top));
+    gap: 4px;
+    padding: 5px 8px;
+    max-width: calc(100vw - 16px);
+  }
+
+  .page-nav-btn {
+    padding: 5px 9px;
+    font-size: 0.84rem;
+    gap: 4px;
+  }
+
+  .mini-icon-btn {
+    padding: 5px 7px;
+    font-size: 0.68rem;
+  }
+
+  .mini-icon-btn .btn-text-label {
+    display: none;
+  }
+
+  .cover-page {
+    padding: calc(68px + var(--safe-top)) 16px calc(38px + var(--safe-bottom));
+    align-items: flex-start;
+  }
+
+  .cover-berries {
+    width: 60px;
+    top: -8px;
+    left: -14px;
+    opacity: 0.88;
+  }
+
+  .cover-layout {
+    gap: 24px;
+  }
+
+  .cover-copy {
+    padding-top: 6px;
+  }
+
+  .cover-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.19em;
+    margin-bottom: 10px;
+  }
+
+  .cover-title {
+    font-size: clamp(2.35rem, 11.5vw, 3.25rem);
+    line-height: 1.02;
+    margin-bottom: 14px;
+  }
+
+  .cover-intro {
+    font-size: 0.96rem;
+    line-height: 1.5;
+    max-width: 310px;
+    margin-bottom: 22px;
+  }
+
+  .cta-mini-envelope {
+    width: 60px;
+    margin-right: -24px;
+  }
+
+  .cta-pill {
+    min-height: 48px;
+    padding: 11px 24px 11px 34px;
+  }
+
+  .cta-label {
+    font-size: 0.9rem;
+    letter-spacing: 0.06em;
+  }
+
+  .cta-hint {
+    font-size: 0.88rem;
+    margin-top: 10px;
+  }
+
+  .polka-scrap-wrapper {
+    width: 170px;
+    height: 110px;
+    bottom: -16px;
+    left: -20px;
+    opacity: 0.55;
+  }
+
+  /* Collage stage tuned specifically for 360px - 430px portrait phones */
+  .collage-stage {
+    width: 100%;
+    max-width: 390px;
+    aspect-ratio: 380 / 435;
+    margin-top: 4px;
+  }
+
+  .date-stamp {
+    top: 0;
+    right: 0;
+    width: 72px;
+    padding: 10px 6px 8px;
+  }
+
+  .date-stamp-tape {
+    width: 68%;
+    height: 16px;
+    top: -9px;
+  }
+
+  .date-stamp-month {
+    font-size: 0.52rem;
+    letter-spacing: 0.1em;
+  }
+
+  .date-stamp-day {
+    font-size: 1.75rem;
+  }
+
+  .collage-bow {
+    width: 56px;
+    top: 1.5%;
+    left: 1.5%;
+  }
+
+  .collage-flower {
+    width: 78px;
+    bottom: -1%;
+    right: -1%;
+  }
+
+  .collage-diamond {
+    width: 9px;
+    height: 9px;
+  }
+
+  .polaroid-card {
+    padding: 6px 6px 20px;
+  }
+
+  .polaroid-card--1 {
+    top: 11%;
+    left: 10%;
+    width: 37%;
+  }
+
+  .polaroid-card--2 {
+    top: 30%;
+    right: 8%;
+    width: 35%;
+  }
+
+  .polaroid-card--3 {
+    bottom: 10%;
+    left: 12%;
+    width: 37%;
+  }
+
+  /* Page 2 Mobile — Comfortable Reading Sheet */
+  .letter-page {
+    padding: calc(96px + var(--safe-top)) 16px calc(185px + var(--safe-bottom));
+    align-items: flex-start;
+  }
+
+  .letter-left-collage {
+    width: 130px;
+    height: auto;
+    opacity: 0.28;
+    top: 42px;
+    left: -18px;
+  }
+
+  .letter-flourish {
+    width: 96px;
+    top: 50px;
+    right: -6px;
+    opacity: 0.7;
+  }
+
+  .letter-stage {
+    width: 100%;
+    max-width: 100%;
+    margin-top: 38px;
+    transform: none;
+  }
+
+  .letter-postcard-bg {
+    inset: -2% 2% -2% 0;
+    transform: rotate(-10deg) translate(-2%, 0);
+  }
+
+  .letter-sheet {
+    padding: 40px 20px 36px;
+  }
+
+  .letter-tape {
+    width: 136px;
+    height: 28px;
+    top: -16px;
+  }
+
+  .letter-pushpin {
+    width: 44px;
+    top: -46px;
+  }
+
+  .letter-body {
+    font-size: clamp(1.36rem, 6.2vw, 1.68rem);
+    line-height: 1.5;
+  }
+
+  .letter-greeting {
+    font-size: 1.2em;
+    margin-bottom: 14px;
+  }
+
+  .letter-paragraph {
+    margin-bottom: 14px;
+  }
+
+  .letter-love-line {
+    font-size: 1.48em;
+  }
+
+  .letter-always-line {
+    font-size: 1.22em;
+  }
+
+  .letter-quill-watch {
+    width: min(70vw, 240px);
+    bottom: -4px;
+    right: -6px;
+  }
+
+  .letter-footer-nav {
+    margin-top: 22px;
+  }
+
+  .back-to-cover-btn {
+    padding: 10px 20px;
+    font-size: 0.96rem;
+  }
+
+  /* Lightbox mobile navigation buttons positioned safely inside viewport */
+  .lightbox-polaroid {
+    width: min(90vw, 350px);
+    padding: 12px 12px 50px;
+  }
+
+  .lightbox-close {
+    top: -14px;
+    right: -6px;
+    width: 38px;
+    height: 38px;
+  }
+
+  .lightbox-nav {
+    top: auto;
+    bottom: -56px;
+    transform: none;
+  }
+
+  .lightbox-nav:hover {
+    transform: scale(1.06);
+  }
+
+  .lightbox-nav--prev {
+    left: calc(50% - 54px);
+  }
+
+  .lightbox-nav--next {
+    right: calc(50% - 54px);
+  }
+}
+
+/* ---- Extra-small Mobile (<= 380px, e.g. 360px) ---- */
+@media (max-width: 380px) {
+  .cover-title {
+    font-size: 2.25rem;
+  }
+
+  .cover-intro {
+    font-size: 0.9rem;
+  }
+
+  .collage-stage {
+    aspect-ratio: 330 / 390;
+  }
+
+  .date-stamp {
+    width: 64px;
+    padding: 8px 5px 6px;
+  }
+
+  .date-stamp-day {
+    font-size: 1.55rem;
+  }
+
+  .letter-sheet {
+    padding: 36px 16px 32px;
+  }
+
+  .letter-body {
+    font-size: 1.32rem;
+    line-height: 1.48;
+  }
+}
