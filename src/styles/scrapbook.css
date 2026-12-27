@@ -577,7 +577,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: clamp(114px, 14vh, 134px) clamp(20px, 4vw, 60px) clamp(44px, 6vh, 64px);
+  padding: clamp(72px, 8vh, 96px) clamp(20px, 4vw, 60px);
   background-color: var(--page2-ivory);
   background-image:
     radial-gradient(ellipse at 50% 45%, rgba(255, 253, 246, 0.8) 0%, rgba(246, 238, 220, 0.5) 100%);
@@ -725,7 +725,7 @@
 .letter-body {
   font-family: var(--font-script);
   color: var(--ink-dark);
-  font-size: clamp(1.52rem, 2.55vw, 2.15rem);
+  font-size: clamp(1.25rem, min(2.55vw, 2.55vh), 2.15rem);
   line-height: 1.48;
   letter-spacing: 0.01em;
 }
@@ -844,7 +844,7 @@
   position: absolute;
   inset: 0;
   background: #ead7ae;
-  clip-path: polygon(0 0, 52% 54%, 0 100%);
+  clip-path: polygon(0 0, 50% 54%, 0 100%);
   box-shadow: inset -1px 0 6px rgba(120, 86, 48, 0.14);
 }
 
@@ -852,14 +852,14 @@
   position: absolute;
   inset: 0;
   background: #e7d2a5;
-  clip-path: polygon(100% 0, 48% 54%, 100% 100%);
+  clip-path: polygon(100% 0, 50% 54%, 100% 100%);
 }
 
 .envelope-fold-bottom {
   position: absolute;
   inset: 0;
   background: linear-gradient(0deg, #dfc693 0%, #ebd9b0 100%);
-  clip-path: polygon(0 100%, 50% 45%, 100% 100%);
+  clip-path: polygon(0 100%, 50% 54%, 100% 100%);
   border-top: 1px solid rgba(148, 114, 68, 0.2);
 }
 
@@ -902,11 +902,12 @@
   top: 0;
   left: 0;
   right: 0;
-  height: 60%;
+  height: 54%;
   background: linear-gradient(180deg, #e7d0a1 0%, #f1e2bf 100%);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform-origin: top center;
   transform-style: preserve-3d;
+  backface-visibility: hidden;
   z-index: 5;
   filter: drop-shadow(0 4px 6px rgba(90, 58, 28, 0.16));
 }
@@ -914,7 +915,7 @@
 /* Wax seal centered on flap tip */
 .envelope-wax-seal {
   position: absolute;
-  top: 56%;
+  top: 54%;
   left: 50%;
   width: 58px;
   height: 58px;

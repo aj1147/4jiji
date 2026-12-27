@@ -36,8 +36,8 @@ export default function EnvelopeTransition({ isOpen, onComplete }) {
             <motion.div
               className="envelope-letter-card"
               aria-hidden="true"
-              initial={{ y: 0 }}
-              animate={{ y: -96 }}
+              initial={{ y: '0%' }}
+              animate={{ y: '-115%' }}
               transition={{ delay: 0.62, duration: 0.68, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="envelope-letter-preview">To my Chris,</span>
@@ -58,7 +58,7 @@ export default function EnvelopeTransition({ isOpen, onComplete }) {
               initial={{ rotateX: 0 }}
               animate={{ rotateX: -178 }}
               transition={{ delay: 0.28, duration: 0.52, ease: [0.42, 0, 0.2, 1] }}
-              style={{ zIndex: 5 }}
+              style={{ zIndex: 5, backfaceVisibility: 'hidden' }}
             />
 
             {/* Wax seal breaks & fades as flap lifts */}

@@ -41,8 +41,8 @@
 
   /* Page 2 on tablet */
   .letter-page {
-    padding: 112px 28px 220px;
-    align-items: flex-start;
+    padding: clamp(64px, 8vh, 88px) 28px;
+    align-items: center;
   }
 
   .letter-left-collage {
@@ -56,7 +56,7 @@
 
   .letter-stage {
     transform: none;
-    margin-top: 34px;
+    margin-top: 0;
     width: min(100%, 560px);
   }
 
@@ -229,8 +229,11 @@
 
   /* Page 2 Mobile — Comfortable Reading Sheet */
   .letter-page {
-    padding: calc(96px + var(--safe-top)) 16px calc(185px + var(--safe-bottom));
-    align-items: flex-start;
+    padding:
+      max(52px, calc(8vh + var(--safe-top)))
+      16px
+      max(52px, calc(8vh + var(--safe-bottom)));
+    align-items: center;
   }
 
   .letter-left-collage {
@@ -251,7 +254,7 @@
   .letter-stage {
     width: 100%;
     max-width: 100%;
-    margin-top: 38px;
+    margin-top: 0;
     transform: none;
   }
 
@@ -261,7 +264,7 @@
   }
 
   .letter-sheet {
-    padding: 40px 20px 36px;
+    padding: clamp(28px, 5vh, 40px) 20px clamp(26px, 4.5vh, 36px);
   }
 
   .letter-tape {
@@ -276,7 +279,7 @@
   }
 
   .letter-body {
-    font-size: clamp(1.36rem, 6.2vw, 1.68rem);
+    font-size: clamp(1.15rem, min(6.2vw, 2.65vh), 1.68rem);
     line-height: 1.5;
   }
 
@@ -368,11 +371,11 @@
   }
 
   .letter-sheet {
-    padding: 36px 16px 32px;
+    padding: clamp(26px, 4.5vh, 36px) 16px clamp(24px, 4vh, 32px);
   }
 
   .letter-body {
-    font-size: 1.32rem;
+    font-size: clamp(1.15rem, min(6.2vw, 2.65vh), 1.32rem);
     line-height: 1.48;
   }
 }
